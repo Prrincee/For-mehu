@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -6,10 +6,29 @@
 <title>For Mehu ❤️</title>
 
 <style>
-body {
+* {
   margin: 0;
-  font-family: Arial, sans-serif;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
   overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
 }
 
 .slide {
@@ -24,7 +43,6 @@ body {
   transition: transform 0.8s ease-in-out;
   color: white;
   padding: 20px;
-  box-sizing: border-box;
 }
 
 #slide1 { background: linear-gradient(135deg, #ff9ec4, #ff4f81); }
@@ -32,12 +50,8 @@ body {
 #slide3 { background: linear-gradient(135deg, #ff6f91, #ff3e6c); transform: translateX(200%); }
 #slide4 { background: linear-gradient(135deg, #ff4f81, #ff1e56); transform: translateX(300%); }
 
-h1 { font-size: 32px; }
-
-p {
-  font-size: 18px;
-  max-width: 90%;
-}
+h1 { font-size: 30px; }
+p { font-size: 18px; max-width: 90%; }
 
 .button {
   padding: 12px 25px;
@@ -48,28 +62,18 @@ p {
   cursor: pointer;
 }
 
-.yes {
-  background: white;
-  color: #ff2e63;
-}
-
-.no {
-  background: black;
-  color: white;
-  position: relative;
-}
+.yes { background: white; color: #ff2e63; }
+.no { background: black; color: white; position: relative; }
 </style>
 </head>
 
 <body>
 
-<!-- Slide 1 -->
 <div class="slide" id="slide1">
   <h1>hii cuttieee 👉👈🤭</h1>
   <button class="button yes" onclick="nextSlide()">Next 💕</button>
 </div>
 
-<!-- Slide 2 -->
 <div class="slide" id="slide2">
   <h1>For Mehu ❤️</h1>
   <p>
@@ -83,14 +87,12 @@ p {
   <button class="button yes" onclick="nextSlide()">Continue 💕</button>
 </div>
 
-<!-- Slide 3 -->
 <div class="slide" id="slide3">
   <h1>Will You Be My Valentine? 💖</h1>
-  <button class="button yes" onclick="nextSlide()">Yes 😭❤️</button>
+  <button class="button yes" onclick="celebrate()">Yes 😭❤️</button>
   <button class="button no" onmouseover="moveButton(this)">No 😈</button>
 </div>
 
-<!-- Slide 4 -->
 <div class="slide" id="slide4">
   <h1>I loveeeee uuuu sooo muchhh muaaaahhhh 💋❤️</h1>
 </div>
@@ -110,6 +112,37 @@ function moveButton(btn) {
   btn.style.position = "absolute";
   btn.style.top = Math.random() * 80 + "%";
   btn.style.left = Math.random() * 80 + "%";
+}
+
+/* Floating Hearts Generator */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+
+/* Firecracker Effect */
+function celebrate() {
+  nextSlide();
+  for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement("div");
+    sparkle.className = "heart";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+      sparkle.remove();
+    }, 3000);
+  }
 }
 </script>
 
