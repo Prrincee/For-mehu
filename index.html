@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mehu ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.slide {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  transition: transform 0.8s ease-in-out;
+  color: white;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#slide1 { background: linear-gradient(135deg, #ff9ec4, #ff4f81); }
+#slide2 { background: linear-gradient(135deg, #ff85a2, #ff2e63); transform: translateX(100%); }
+#slide3 { background: linear-gradient(135deg, #ff6f91, #ff3e6c); transform: translateX(200%); }
+#slide4 { background: linear-gradient(135deg, #ff4f81, #ff1e56); transform: translateX(300%); }
+
+h1 { font-size: 32px; }
+
+p {
+  font-size: 18px;
+  max-width: 90%;
+}
+
+.button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.yes {
+  background: white;
+  color: #ff2e63;
+}
+
+.no {
+  background: black;
+  color: white;
+  position: relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1">
+  <h1>hii cuttieee 👉👈🤭</h1>
+  <button class="button yes" onclick="nextSlide()">Next 💕</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+  <h1>For Mehu ❤️</h1>
+  <p>
+    Mehu I loveeeee uuuu sooo muchhhh baby 🥺🥺 <br><br>
+    U remind me of all the gentle things in life babyy <br>
+    U remind me how safe I'm sharing all my vulnerabilities to uu <br>
+    U remind me of all the beautiful things in this world babyy. <br><br>
+    But ur smile is the cuttttesttt of them all 😭 <br>
+    As long as I'm here babyy ur never alone 💖
+  </p>
+  <button class="button yes" onclick="nextSlide()">Continue 💕</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+  <h1>Will You Be My Valentine? 💖</h1>
+  <button class="button yes" onclick="nextSlide()">Yes 😭❤️</button>
+  <button class="button no" onmouseover="moveButton(this)">No 😈</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="slide4">
+  <h1>I loveeeee uuuu sooo muchhh muaaaahhhh 💋❤️</h1>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+  current++;
+  slides.forEach((slide, index) => {
+    slide.style.transform = "translateX(" + (index - current) * 100 + "%)";
+  });
+}
+
+function moveButton(btn) {
+  btn.style.position = "absolute";
+  btn.style.top = Math.random() * 80 + "%";
+  btn.style.left = Math.random() * 80 + "%";
+}
+</script>
+
+</body>
+</html>
